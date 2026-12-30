@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <clipPath id="about-sky-clip"><path d="M0 0H442V268H0z M442 0H800V24H442z"/></clipPath>
+    <clipPath id="about-pool-clip"><path d="M215 322H360L380 337H230z"/></clipPath>
+    <clipPath id="about-grill-clip"><path d="M70 248H111V307H70z"/></clipPath>
+    <linearGradient id="about-water-repair" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#32617c"/><stop offset="1" stop-color="#6fa7be"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .about-rain { animation:about-rain-fall 8s steps(268) infinite; }
+    .about-water { animation:about-water-shimmer 4s ease-in-out infinite alternate; }
+    .about-smoke { animation:about-smoke-rise 4s ease-out infinite; }
+    .about-cat-blink { animation:about-cat-blink 7s steps(1,end) infinite; opacity:0; }
+    .about-light { animation:about-light 5s ease-in-out infinite alternate; }
+    @keyframes about-rain-fall { to { transform:translateY(268px); } }
+    @keyframes about-water-shimmer { from {opacity:.22;transform:translateX(-3px);} to {opacity:.76;transform:translateX(4px);} }
+    @keyframes about-smoke-rise { 0% {opacity:0;transform:translateY(0);} 20% {opacity:.27;} 100% {opacity:0;transform:translate(8px,-28px);} }
+    @keyframes about-cat-blink { 0%,93%,100% {opacity:0;} 95%,97% {opacity:1;} }
+    @keyframes about-light { from {opacity:.12;} to {opacity:.42;} }
+    @media (prefers-reduced-motion:reduce) {
+      .about-rain,.about-water,.about-smoke,.about-cat-blink,.about-light { animation:none!important; }
+      .about-smoke,.about-cat-blink {opacity:0;}
+    }
+  </style>
+  <g id="about-rain-layer" clip-path="url(#about-sky-clip)" shape-rendering="crispEdges" aria-hidden="true">
+    <g class="about-rain" opacity=".28" fill="#83aace">
+      <path d="M32 5h1v8h-1zM93 68h1v10h-1zM188 48h1v8h-1zM262 16h1v12h-1zM318 101h1v9h-1zM422 63h1v7h-1zM21 202h1v9h-1zM150 166h1v9h-1zM290 223h1v6h-1zM386 170h1v10h-1zM665 5h1v7h-1zM32-263h1v8h-1zM93-200h1v10h-1zM188-220h1v8h-1zM262-252h1v12h-1zM318-167h1v9h-1zM422-205h1v7h-1zM21-66h1v9h-1zM150-102h1v9h-1zM290-45h1v6h-1zM386-98h1v10h-1zM665-263h1v7h-1z"/>
+    </g>
+  </g>
+  <g id="about-terrace-pool" shape-rendering="crispEdges" aria-hidden="true">
+    <!-- Replace the small person in the reference water with water and ripples. -->
+    <path d="M251 324h31l11 10h-33z" fill="url(#about-water-repair)"/>
+    <path d="M253 325h12v1h-12zM264 328h18v1h-18zM261 332h18v1h-18zM283 331h7v1h-7z" fill="#84c4d9" opacity=".75"/>
+    <g clip-path="url(#about-pool-clip)">
+      <path class="about-water" opacity=".45" fill="#ceeff6" d="M224 325h16v1h-16zM245 330h18v1h-18zM271 333h20v1h-20zM300 326h15v1h-15zM319 334h21v1h-21zM345 329h14v1h-14z"/>
+    </g>
+  </g>
+  <g id="about-grill-smoke" clip-path="url(#about-grill-clip)" aria-hidden="true">
+    <path class="about-smoke" fill="#a2b5ca" opacity="0" d="M82 297h7v-4h5v-3h-4v-4h-6v4h-4v5h2z"/>
+    <path class="about-smoke" style="animation-delay:-2s" fill="#a2b5ca" opacity="0" d="M87 299h5v-3h5v-4h-4v-3h-4v3h-4v5h2z"/>
+  </g>
+  <g id="about-cat-expression" shape-rendering="crispEdges" aria-hidden="true">
+    <!-- Small expression over the original orange cat; no walking across the pool. -->
+    <path class="about-cat-blink" opacity="0" fill="#b47745" d="M157 317h4v1h-4zM165 317h3v1h-3z"/>
+  </g>
+  <g id="about-study-screen" shape-rendering="crispEdges" aria-hidden="true">
+    <path class="about-light" opacity=".25" d="M638 287h9v1h-9zM639 289h6v1h-6z" fill="#bbdfef"/>
+  </g>
+  <g id="about-window-lights" shape-rendering="crispEdges" aria-hidden="true">
+    <path class="about-light" opacity=".25" fill="#ffe0a1" d="M456 57h11v2h-11zM551 65h10v2h-10zM608 107h9v2h-9zM682 58h8v2h-8zM748 235h3v6h-3zM68 238h2v4h-2zM383 235h2v4h-2z"/>
+  </g>
+</svg>

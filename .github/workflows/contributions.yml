@@ -7,7 +7,7 @@
 #   2. Add it to this repo at Settings -> Secrets and variables -> Actions,
 #      as a secret named PROFILE_TOKEN.
 # Without this secret, the "Fetch contribution data" step below will fail
-# and the activity scene (assets/activity-*.svg) will not update.
+# and the activity scene (assets/sharp/activity-dark.svg) will not update.
 name: Update profile assets
 
 on:
@@ -28,29 +28,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: '20'
+          python-version: '3.12'
 
       - name: Run self-tests (must pass before touching the live asset)
-        run: |
-          node scripts/fetch-contributions.test.mjs
-          node scripts/optimize.test.mjs
-          node scripts/render-scenes.test.mjs
+        run: python -B -m unittest discover -s tests -v
 
-      - name: Fetch contribution data
+      - name: Fetch contributions and render SVGs
         env:
-          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-          GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: node scripts/fetch-contributions.mjs > /tmp/contributions.json
-
-      - name: Render SVG assets
-        run: node scripts/render-scenes.mjs /tmp/contributions.json assets
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python -B scripts/generate.py --username "${{ github.repository_owner }}"
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/about-*.svg assets/activity-*.svg assets/stack-*.svg assets/portfolio-*.svg
+          git add assets/sharp/about-dark.svg assets/sharp/activity-dark.svg
           git diff --cached --quiet || git commit -m "chore: update profile assets"
           git push
