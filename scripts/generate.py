@@ -579,8 +579,8 @@ def tiles(visible,rank_by_day):
             out.append(f'<rect x="{center-12}" y="395" width="24" height="24" fill="none" stroke="#e9b46e" stroke-width="2"/>')
         out.append(pixel_text(day.strftime("%d"),center,436,.010,"#e9b46e" if slot==29 else "#a7b9d4","center"))
         out.append("</g>")
-    out.append(pixel_text("TODAY",790,450,.010,"#e9b46e","right"))
-    out.append(path("M758 445l3 5h-6z","#e9b46e"))
+    out.append(pixel_text(visible[-1][0].isoformat(),790,450,.010,"#e9b46e","right"))
+    out.append(path("M726 445l3 5h-6z","#e9b46e"))
     if rank_by_day:
         out.append(pixel_text("TOP 3",536,464,.010,"#a7b9d4"))
         for i,colors in enumerate(RANK_PALETTES):
@@ -608,7 +608,7 @@ def activity_svg(days,as_of,rank_colors=True):
     visible,total,last,streak,incomplete=summary(days,as_of)
     rank_by_day=ranks(visible) if rank_colors else {}
     peak=max(n for _,n in visible)
-    title=f"GitHub activity, {total} contributions in the last 30 days, {streak}{'+' if incomplete else ''} day streak"
+    title=f"GitHub activity through {as_of}, {total} contributions in the last 30 days, {streak}{'+' if incomplete else ''} day streak"
     out=[f'<svg xmlns="{NS}" viewBox="0 0 800 470" role="img" aria-labelledby="activity-title activity-description" shape-rendering="crispEdges"><title id="activity-title">{esc(title)}</title><desc id="activity-description">Each building and calendar tile represents one UTC date, oldest to newest. Tower height follows contribution count. Gold, teal and lavender indicate the three busiest positive days when ranking colors are enabled. {esc(visible[0][0])} through {esc(as_of)}.</desc>']
     glyph=ET.parse(ART/"pixel-glyphs.svg").getroot()
     defs="".join(fragment(e) for e in glyph)
@@ -660,12 +660,11 @@ def activity_svg(days,as_of,rank_colors=True):
         out.append('<g id="activity-beacon-lights" class="activity-beacons" opacity=".8">'+path("".join(beacons),"#f2b3a7")+"</g>")
     out.append(tiles(visible,rank_by_day))
     out.append(panel_label())
-    age=(as_of-last).days if last else None
-    last_line="no recent contributions" if age is None else "last contribution "+("today" if age==0 else f"{age}d ago")
+    last_line=f"last contribution {last}" if last else "no recent contributions"
     out.extend(['<g id="activity-summary">',rect(20,64,262,64,"#0b172a"),
         '<rect x="20" y="64" width="262" height="64" fill="none" stroke="#335778"/>',
         path("M20 64h262v1H20zM20 64h2v64h-2z","#77a1cc",.42),
-        pixel_text("NOW",32,84,.013,"#e9b46e"),pixel_text(last_line,32,102,.012,"#e5eefc",max_width=238),
+        pixel_text(f"AS OF {as_of}",32,84,.013,"#e9b46e"),pixel_text(last_line,32,102,.012,"#e5eefc",max_width=238),
         pixel_text(f"{total} contributions · {streak}{'+' if incomplete else ''} day streak",32,119,.012,"#a7b9d4",max_width=238),
         "</g>","</svg>"])
     return compact_paths(prune_unused_symbols("".join(out)))

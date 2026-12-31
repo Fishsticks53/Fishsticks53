@@ -34,6 +34,25 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(b.get("data-count"),t.get("data-count"))
             self.assertEqual(b.get("data-rank"),t.get("data-rank"))
         self.assertEqual(sum(int(e.get("data-count")) for e in tiles),100)
+    def test_calendar_and_summary_show_snapshot_dates(self):
+        def glyphs(label):
+            return [use.get("href") for use in label if use.get("href")]
+
+        for last in (date(2026,12,27), self.as_of):
+            with self.subTest(last=last):
+                days = dict(self.days)
+                days[self.as_of] = int(last == self.as_of)
+                root = g.xml(g.activity_svg(days, self.as_of))
+                calendar = root.find(f".//{g.tag('g')}[@id='activity-calendar']")
+                summary = root.find(f".//{g.tag('g')}[@id='activity-summary']")
+                labels = [glyphs(label) for label in calendar.findall(g.tag("g"))]
+                self.assertIn(glyphs(g.xml(g.pixel_text("2026-12-28", 0, 0))), labels)
+                self.assertNotIn(glyphs(g.xml(g.pixel_text("TODAY", 0, 0))), labels)
+                self.assertEqual(
+                    [glyphs(label) for label in summary.findall(g.tag("g"))[:2]],
+                    [glyphs(g.xml(g.pixel_text(text, 0, 0)))
+                     for text in ("AS OF 2026-12-28", f"last contribution {last}")],
+                )
     def test_all_outputs_valid_and_deterministic(self):
         for name,svg in self.files.items():
             g.validate_svg(svg)
